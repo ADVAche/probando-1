@@ -1,0 +1,790 @@
+{
+  "modelName": "ShopConnect - Modelo documental",
+  "collections": [
+    {
+      "collectionName": "tienda",
+      "type": "object",
+      "GUID": "3b51b120-5b0c-4c17-9fbb-d166bcb9ea23",
+      "description": "Almacena los datos de cada tienda registrada en ShopConnect.",
+      "additionalProperties": false,
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "error": {},
+          "primaryKey": true,
+          "required": true,
+          "description": "Código único de la tienda.",
+          "GUID": "43dbd252-3f25-43b5-bb2c-c7943875c0f9",
+          "childRelationships": [
+            "660484ce-553f-469c-9287-bc39cbe5660b"
+          ],
+          "relationshipType": ""
+        },
+        {
+          "GUID": "778c24e8-3c43-475a-a0c6-c450a9a18755",
+          "name": "RUC",
+          "required": true,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "RUC de la tienda."
+        },
+        {
+          "GUID": "a6fca66b-1161-4480-b029-299573badb48",
+          "name": "nombreComercial",
+          "required": true,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Nombre comercial del negocio."
+        },
+        {
+          "GUID": "602c4c8a-f349-4153-8304-02d91cca155c",
+          "name": "correoElectronico",
+          "required": true,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Correo electrónico de la tienda.",
+          "format": "email"
+        },
+        {
+          "GUID": "b99efbd6-3298-46cc-9c37-a89b5498e386",
+          "name": "fechaRegistro",
+          "required": true,
+          "type": "date",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Fecha de registro de la tienda."
+        }
+      ],
+      "definitions": {
+        "id": "dc4b07b6-2e58-434f-bc3c-9bd33d1f18b9",
+        "properties": [],
+        "type": "definitions"
+      },
+      "isActivated": true,
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "producto",
+      "type": "object",
+      "GUID": "d42ea1d7-4c68-4c6b-a012-531f9f7caf48",
+      "description": "Almacena los productos y sus datos embebidos de despacho, variantes y preguntas recientes.",
+      "additionalProperties": false,
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "error": {},
+          "primaryKey": true,
+          "required": true,
+          "description": "Código único del producto.",
+          "GUID": "3f153659-5945-4c24-b6fb-7b180699c83a",
+          "childRelationships": [
+            "125a4463-5c62-4276-a236-99cdac30df7f"
+          ],
+          "relationshipType": ""
+        },
+        {
+          "name": "tiendaId",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "error": {},
+          "primaryKey": false,
+          "required": true,
+          "description": "Código de la tienda a la que pertenece el producto.",
+          "GUID": "bcca69a4-04ec-47fb-af50-41010c386c8d",
+          "parentRelationship": "660484ce-553f-469c-9287-bc39cbe5660b",
+          "relationshipType": "Foreign Key"
+        },
+        {
+          "GUID": "59fee433-10be-41be-aab0-9577ad92025d",
+          "name": "nombre",
+          "required": true,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Nombre del producto."
+        },
+        {
+          "GUID": "ba69a77f-3c64-42cf-9b06-cfafdaf2c130",
+          "name": "descripcion",
+          "required": true,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Descripción del producto."
+        },
+        {
+          "GUID": "6b0b263d-5537-481b-8915-a6dce42379ac",
+          "name": "categoria",
+          "required": true,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Categoría del producto."
+        },
+        {
+          "name": "precioVenta",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "error": {},
+          "primaryKey": false,
+          "required": true,
+          "description": "Precio de venta; debe ser mayor que cero.",
+          "GUID": "b2d1443f-e9d2-4e2d-938a-46668233f5e7",
+          "relationshipType": ""
+        },
+        {
+          "name": "cantidadDisponible",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "error": {},
+          "primaryKey": false,
+          "required": true,
+          "description": "Cantidad disponible; debe ser igual o mayor que cero.",
+          "GUID": "196269df-56d4-4e86-8f93-623989fefbc3",
+          "relationshipType": ""
+        },
+        {
+          "GUID": "0c1ce0ef-a920-4101-98ba-cf6935eea1e6",
+          "name": "estado",
+          "required": true,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Estado de publicación del producto.",
+          "enumeration": [
+            "publicado",
+            "agotado",
+            "retirado"
+          ]
+        },
+        {
+          "GUID": "023625de-bb54-472d-976b-385e683abcc3",
+          "name": "despacho",
+          "required": true,
+          "type": "document",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Configuración única de despacho del producto.",
+          "additionalProperties": false,
+          "properties": [
+            {
+              "name": "pesoKg",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "error": {},
+              "primaryKey": false,
+              "required": true,
+              "description": "Peso del producto en kilogramos.",
+              "GUID": "a480884e-f81f-494c-bcf8-64493e1391de",
+              "relationshipType": ""
+            },
+            {
+              "name": "costoEnvio",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "error": {},
+              "primaryKey": false,
+              "required": true,
+              "description": "Costo del envío; debe ser igual o mayor que cero.",
+              "GUID": "c3826562-b908-4126-bf72-68befbcfd481",
+              "relationshipType": ""
+            },
+            {
+              "name": "tiempoEstimadoEntregaDias",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "error": {},
+              "primaryKey": false,
+              "required": true,
+              "description": "Tiempo estimado de entrega en días.",
+              "GUID": "2909c229-46aa-4dd6-9d6e-04c051732a1c",
+              "relationshipType": ""
+            },
+            {
+              "GUID": "73f52ee9-41c7-45fc-b111-7c01d6796a71",
+              "name": "envioGratuito",
+              "required": true,
+              "type": "boolean",
+              "primaryKey": false,
+              "relationshipType": "",
+              "isActivated": true,
+              "description": "Indica si el envío es gratuito."
+            }
+          ]
+        },
+        {
+          "GUID": "f774f58f-1d1a-4975-9584-5e16cebb748c",
+          "name": "variantes",
+          "required": false,
+          "type": "array",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Variantes comerciales del producto; máximo diez.",
+          "properties": [
+            {
+              "GUID": "00fe844e-b04c-4d9e-b419-53addc45c48c",
+              "type": "document",
+              "primaryKey": false,
+              "relationshipType": "",
+              "properties": [
+                {
+                  "name": "codigoVariante",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "error": {},
+                  "primaryKey": false,
+                  "required": true,
+                  "description": "Código de la variante.",
+                  "GUID": "0e4b1fb5-27ae-41b9-b1e7-2e9db9860dd3",
+                  "relationshipType": ""
+                },
+                {
+                  "GUID": "fc42fced-2037-4727-8dab-ec380841a3bf",
+                  "name": "color",
+                  "required": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "isActivated": true,
+                  "description": "Color de la variante."
+                },
+                {
+                  "GUID": "2ac2fa9c-5383-4625-9909-c96f59326901",
+                  "name": "talla",
+                  "required": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "isActivated": true,
+                  "description": "Talla de la variante."
+                },
+                {
+                  "name": "cantidadDisponible",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "error": {},
+                  "primaryKey": false,
+                  "required": true,
+                  "description": "Cantidad disponible de esta variante.",
+                  "GUID": "e3a299ed-bca4-4890-a8ff-c03e12fdee85",
+                  "relationshipType": ""
+                }
+              ],
+              "additionalProperties": false,
+              "arrayItem": true,
+              "isActivated": true
+            }
+          ],
+          "minItems": 0,
+          "maxItems": 10
+        },
+        {
+          "GUID": "4cfd9480-bcef-4902-bda8-c8c177c9b928",
+          "name": "preguntasRecientes",
+          "required": false,
+          "type": "array",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Subconjunto de las cinco preguntas más recientes del producto.",
+          "properties": [
+            {
+              "GUID": "0ebfa4f1-da2b-4e38-acf6-dfc0eff2be50",
+              "type": "document",
+              "primaryKey": false,
+              "relationshipType": "",
+              "properties": [
+                {
+                  "name": "preguntaId",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "error": {},
+                  "primaryKey": false,
+                  "required": true,
+                  "description": "Código de la pregunta en la colección pregunta.",
+                  "GUID": "7bff81eb-d1b0-4310-994c-bdd95be0add1",
+                  "relationshipType": ""
+                },
+                {
+                  "GUID": "eaa38cd8-9875-466e-ba32-64ea5df17567",
+                  "name": "nombreComprador",
+                  "required": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "isActivated": true,
+                  "description": "Nombre del comprador."
+                },
+                {
+                  "GUID": "41624abc-5c54-4ffb-83d1-af0c3582770c",
+                  "name": "fecha",
+                  "required": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "isActivated": true,
+                  "description": "Fecha de la pregunta."
+                },
+                {
+                  "GUID": "96e65ed6-71bf-4d91-bdde-cdc307fe9461",
+                  "name": "contenido",
+                  "required": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "isActivated": true,
+                  "description": "Contenido de la pregunta."
+                },
+                {
+                  "GUID": "6eb4b95b-4c23-431f-b5ed-330e7d277530",
+                  "name": "respuestaVendedor",
+                  "required": false,
+                  "type": "string",
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "isActivated": true,
+                  "description": "Respuesta del vendedor; puede estar pendiente."
+                },
+                {
+                  "GUID": "95e4bd18-4aa5-45ff-94a6-3525628791e5",
+                  "name": "estado",
+                  "required": true,
+                  "type": "string",
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "isActivated": true,
+                  "description": "Estado de la pregunta.",
+                  "enumeration": [
+                    "pendiente",
+                    "respondida"
+                  ]
+                }
+              ],
+              "additionalProperties": false,
+              "arrayItem": true,
+              "isActivated": true
+            }
+          ],
+          "minItems": 0,
+          "maxItems": 5
+        }
+      ],
+      "definitions": {
+        "id": "4c30299c-8805-4f24-9403-e5ca90cc6290",
+        "properties": [],
+        "type": "definitions"
+      },
+      "isActivated": true,
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "pregunta",
+      "type": "object",
+      "GUID": "a3461002-1760-44e9-9985-61a1a1f70eda",
+      "description": "Conserva el historial completo de preguntas realizadas sobre los productos.",
+      "additionalProperties": false,
+      "properties": [
+        {
+          "name": "_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "error": {},
+          "primaryKey": true,
+          "required": true,
+          "description": "Código único de la pregunta.",
+          "GUID": "2b148c61-9d52-480a-9c24-4a6acc3c0cd2",
+          "relationshipType": ""
+        },
+        {
+          "name": "productoId",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "error": {},
+          "primaryKey": false,
+          "required": true,
+          "description": "Código del producto al que pertenece la pregunta.",
+          "GUID": "0d229231-1e80-4fd8-9275-0808982487f7",
+          "parentRelationship": "125a4463-5c62-4276-a236-99cdac30df7f",
+          "relationshipType": "Foreign Key"
+        },
+        {
+          "GUID": "133cfc68-0776-46ba-ae7f-4640692157ff",
+          "name": "nombreComprador",
+          "required": true,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Nombre del comprador."
+        },
+        {
+          "GUID": "d19ffe3e-ac03-41c2-848b-17452d0ab3e2",
+          "name": "fecha",
+          "required": true,
+          "type": "date",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Fecha de la pregunta."
+        },
+        {
+          "GUID": "8f9c25ca-6d10-4278-ab1e-b3d2632c3ba2",
+          "name": "contenido",
+          "required": true,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Contenido de la pregunta."
+        },
+        {
+          "GUID": "c0394e09-c28c-4dea-9e9b-3f219a8f8d2e",
+          "name": "respuestaVendedor",
+          "required": false,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Respuesta del vendedor; puede estar pendiente."
+        },
+        {
+          "GUID": "aa79944f-8c0f-4bd2-9c57-37a93e75ad81",
+          "name": "estado",
+          "required": true,
+          "type": "string",
+          "primaryKey": false,
+          "relationshipType": "",
+          "isActivated": true,
+          "description": "Estado de la pregunta.",
+          "enumeration": [
+            "pendiente",
+            "respondida"
+          ]
+        }
+      ],
+      "definitions": {
+        "id": "b9a49254-c8fc-4de8-b440-3025a74f8d7d",
+        "properties": [],
+        "type": "definitions"
+      },
+      "isActivated": true,
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    }
+  ],
+  "buckets": [],
+  "views": [],
+  "relationships": [
+    {
+      "GUID": "660484ce-553f-469c-9287-bc39cbe5660b",
+      "name": "tienda._id to producto.tiendaId",
+      "description": "Una tienda puede publicar muchos productos; cada producto pertenece a una sola tienda.",
+      "comments": "",
+      "relationshipType": "Foreign Key",
+      "parentCollection": "3b51b120-5b0c-4c17-9fbb-d166bcb9ea23",
+      "parentField": [
+        [
+          "3b51b120-5b0c-4c17-9fbb-d166bcb9ea23",
+          "43dbd252-3f25-43b5-bb2c-c7943875c0f9"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childCollection": "d42ea1d7-4c68-4c6b-a012-531f9f7caf48",
+      "childField": [
+        [
+          "d42ea1d7-4c68-4c6b-a012-531f9f7caf48",
+          "bcca69a4-04ec-47fb-af50-41010c386c8d"
+        ]
+      ],
+      "childCardinality": "0..n",
+      "hackoladeStyles": {
+        "GUID": "287dfa99-f922-4130-9f9b-70f6902f73d7",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1250,
+            "y": 816.6666666666667
+          },
+          {
+            "x": 1341,
+            "y": 816.6666666666667
+          },
+          {
+            "x": 1341,
+            "y": 901
+          },
+          {
+            "x": 1432,
+            "y": 901
+          }
+        ],
+        "sides": [
+          "right",
+          "left"
+        ]
+      },
+      "isActivated": true
+    },
+    {
+      "GUID": "125a4463-5c62-4276-a236-99cdac30df7f",
+      "name": "producto._id to pregunta.productoId",
+      "description": "Un producto puede recibir muchas preguntas; cada pregunta pertenece a un solo producto.",
+      "comments": "",
+      "relationshipType": "Foreign Key",
+      "parentCollection": "d42ea1d7-4c68-4c6b-a012-531f9f7caf48",
+      "parentField": [
+        [
+          "d42ea1d7-4c68-4c6b-a012-531f9f7caf48",
+          "3f153659-5945-4c24-b6fb-7b180699c83a"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childCollection": "a3461002-1760-44e9-9985-61a1a1f70eda",
+      "childField": [
+        [
+          "a3461002-1760-44e9-9985-61a1a1f70eda",
+          "0d229231-1e80-4fd8-9275-0808982487f7"
+        ]
+      ],
+      "childCardinality": "0..n",
+      "hackoladeStyles": {
+        "GUID": "ea7bc77f-fa92-4692-9a78-175386e533f4",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1376,
+            "y": 493
+          },
+          {
+            "x": 1313,
+            "y": 493
+          },
+          {
+            "x": 1313,
+            "y": 583.3333333333334
+          },
+          {
+            "x": 1250,
+            "y": 583.3333333333334
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      },
+      "isActivated": true
+    }
+  ],
+  "users": [],
+  "diagramViews": [],
+  "idToNameHashTable": {
+    "3b51b120-5b0c-4c17-9fbb-d166bcb9ea23": "tienda",
+    "d42ea1d7-4c68-4c6b-a012-531f9f7caf48": "producto",
+    "a3461002-1760-44e9-9985-61a1a1f70eda": "pregunta",
+    "43dbd252-3f25-43b5-bb2c-c7943875c0f9": "_id",
+    "778c24e8-3c43-475a-a0c6-c450a9a18755": "RUC",
+    "a6fca66b-1161-4480-b029-299573badb48": "nombreComercial",
+    "602c4c8a-f349-4153-8304-02d91cca155c": "correoElectronico",
+    "b99efbd6-3298-46cc-9c37-a89b5498e386": "fechaRegistro",
+    "3f153659-5945-4c24-b6fb-7b180699c83a": "_id",
+    "bcca69a4-04ec-47fb-af50-41010c386c8d": "tiendaId",
+    "59fee433-10be-41be-aab0-9577ad92025d": "nombre",
+    "ba69a77f-3c64-42cf-9b06-cfafdaf2c130": "descripcion",
+    "6b0b263d-5537-481b-8915-a6dce42379ac": "categoria",
+    "b2d1443f-e9d2-4e2d-938a-46668233f5e7": "precioVenta",
+    "196269df-56d4-4e86-8f93-623989fefbc3": "cantidadDisponible",
+    "0c1ce0ef-a920-4101-98ba-cf6935eea1e6": "estado",
+    "a480884e-f81f-494c-bcf8-64493e1391de": "pesoKg",
+    "c3826562-b908-4126-bf72-68befbcfd481": "costoEnvio",
+    "2909c229-46aa-4dd6-9d6e-04c051732a1c": "tiempoEstimadoEntregaDias",
+    "73f52ee9-41c7-45fc-b111-7c01d6796a71": "envioGratuito",
+    "023625de-bb54-472d-976b-385e683abcc3": "despacho",
+    "0e4b1fb5-27ae-41b9-b1e7-2e9db9860dd3": "codigoVariante",
+    "fc42fced-2037-4727-8dab-ec380841a3bf": "color",
+    "2ac2fa9c-5383-4625-9909-c96f59326901": "talla",
+    "e3a299ed-bca4-4890-a8ff-c03e12fdee85": "cantidadDisponible",
+    "00fe844e-b04c-4d9e-b419-53addc45c48c": "",
+    "f774f58f-1d1a-4975-9584-5e16cebb748c": "variantes",
+    "7bff81eb-d1b0-4310-994c-bdd95be0add1": "preguntaId",
+    "eaa38cd8-9875-466e-ba32-64ea5df17567": "nombreComprador",
+    "41624abc-5c54-4ffb-83d1-af0c3582770c": "fecha",
+    "96e65ed6-71bf-4d91-bdde-cdc307fe9461": "contenido",
+    "6eb4b95b-4c23-431f-b5ed-330e7d277530": "respuestaVendedor",
+    "95e4bd18-4aa5-45ff-94a6-3525628791e5": "estado",
+    "0ebfa4f1-da2b-4e38-acf6-dfc0eff2be50": "",
+    "4cfd9480-bcef-4902-bda8-c8c177c9b928": "preguntasRecientes",
+    "2b148c61-9d52-480a-9c24-4a6acc3c0cd2": "_id",
+    "0d229231-1e80-4fd8-9275-0808982487f7": "productoId",
+    "133cfc68-0776-46ba-ae7f-4640692157ff": "nombreComprador",
+    "d19ffe3e-ac03-41c2-848b-17452d0ab3e2": "fecha",
+    "8f9c25ca-6d10-4278-ab1e-b3d2632c3ba2": "contenido",
+    "c0394e09-c28c-4dea-9e9b-3f219a8f8d2e": "respuestaVendedor",
+    "aa79944f-8c0f-4bd2-9c57-37a93e75ad81": "estado",
+    "660484ce-553f-469c-9287-bc39cbe5660b": "tienda._id to producto.tiendaId",
+    "125a4463-5c62-4276-a236-99cdac30df7f": "producto._id to pregunta.productoId"
+  },
+  "definitions": {
+    "id": "dc4c88dd-a7b4-4103-b850-ea96f7229a16",
+    "properties": [],
+    "type": "definitions"
+  },
+  "polyglotDefinitions": {
+    "type": "polyglotDefinitions",
+    "properties": [],
+    "GUID": "90fcc2fb-6bea-466d-844d-70ad7b8423b8"
+  },
+  "externalDefinitions": {
+    "type": "externalDefinitions",
+    "properties": [],
+    "GUID": "2b0d0760-2bdd-4e60-84e0-1d20f77323b1"
+  },
+  "sources": [],
+  "decorativeSymbols": [],
+  "businessGlossaries": [],
+  "businessGlossaryTerms": [],
+  "dbVersion": "v3.2",
+  "dbVendor": "MongoDB",
+  "appTarget": "MONGODB",
+  "creationTS": "2026-12-11T22:15:28.268Z",
+  "GUID": "3230afb3-0618-45b9-b94b-bb352bf1a7e3",
+  "code": "",
+  "lastModifTS": "2026-12-11T23:24:30.957Z",
+  "persistenceSchemaVersion": "9",
+  "description": "Modelo documental de ShopConnect con tres colecciones: tienda, producto y pregunta. Incluye despacho embebido, variantes y cinco preguntas recientes como subconjuntos, además de referencias para conservar el historial completo.",
+  "comments": "Las estructuras despacho, variantes y preguntasRecientes se almacenan dentro de producto. La colección pregunta conserva el historial completo.",
+  "author": "OpenAI",
+  "version": "1.0",
+  "validation": "MongoDB extension",
+  "isCreatedByPlugin": true,
+  "pluginInformation": {
+    "pluginEngineVersion": "1.0.0"
+  },
+  "applicationInformation": {
+    "version": "9.0.4"
+  },
+  "hackoladeMeta": {
+    "customPropertiesUpdated": true
+  },
+  "settings": {
+    "centralPane": {
+      "dbLevel": {
+        "erd": [
+          {
+            "GUID": "3b51b120-5b0c-4c17-9fbb-d166bcb9ea23",
+            "x": 1432,
+            "y": 786,
+            "width": 310,
+            "height": 230
+          },
+          {
+            "GUID": "d42ea1d7-4c68-4c6b-a012-531f9f7caf48",
+            "x": 820,
+            "y": 350,
+            "width": 430,
+            "height": 700
+          },
+          {
+            "GUID": "a3461002-1760-44e9-9985-61a1a1f70eda",
+            "x": 1376,
+            "y": 338,
+            "width": 360,
+            "height": 310
+          }
+        ],
+        "erdDefinitions": {
+          "erd": [],
+          "rootPath": [],
+          "entities": [],
+          "decorativeSymbols": []
+        },
+        "buckets": [],
+        "collapsedNodes": [],
+        "activeRelationship": "",
+        "activeRelationshipFields": {
+          "childField": [],
+          "parentField": []
+        },
+        "selectedCollections": [],
+        "displayColorPicker": false,
+        "graphView": {
+          "erd": [],
+          "buckets": [],
+          "decorativeSymbols": [],
+          "forceLayout": true,
+          "defaultLinkLength": 300
+        },
+        "diagramViews": [],
+        "decorativeSymbols": [],
+        "nestedCollectionsLayout": "horizontal",
+        "options": [
+          {
+            "GUID": "3b51b120-5b0c-4c17-9fbb-d166bcb9ea23",
+            "autoWidth": false,
+            "autoHeight": false
+          },
+          {
+            "GUID": "d42ea1d7-4c68-4c6b-a012-531f9f7caf48",
+            "autoWidth": false,
+            "autoHeight": false
+          },
+          {
+            "GUID": "a3461002-1760-44e9-9985-61a1a1f70eda",
+            "autoWidth": false,
+            "autoHeight": false
+          }
+        ],
+        "relationshipUpdateDisabled": false
+      },
+      "collectionLevel": {},
+      "changed": false
+    },
+    "dtDiagram": {
+      "collapsedNodes": [],
+      "shouldDistributeCollections": false
+    }
+  }
+}
